@@ -1,0 +1,11 @@
+Órbita · Helados de autor — sitio demo para el portafolio de @da.paginasweb
+Marca ficticia: teléfono, correo, redes y precios son de ejemplo.
+
+Para usarlo como plantilla con un cliente real:
+- Número de WhatsApp: buscar "56900000000" en index.html y js/site.js y reemplazarlo.
+- Correo y redes: sección "Contacto" de index.html.
+- Formatos y precios: sección "Formatos" de index.html (el asistente los lee de ahí solo).
+- Sabores: sección "Sabores" (data-tipo = frutal / cremoso / intenso, data-vegano = si / no).
+- Fondo 3D: js/fondo3d.js (usa Three.js guardado en lib/three, sin depender de internet).
+
+Publicar: arrastrar el zip (o la carpeta) a Netlify Drop.

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Órbita · Helados de autor</title>
+  <meta name="description" content="Órbita: helados de autor con sabores del sur de Chile. Potes, paletas y carrito para eventos. Te ayudamos a elegir y pides por WhatsApp.">
+  <meta name="theme-color" content="#07081a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Órbita · Helados de autor">
+  <meta property="og:description" content="Helados que flotan. Sabores del sur, potes, paletas y carrito para eventos.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Fondo 3D (Three.js, archivos propios en lib/). Si el navegador no tiene 3D, se ve un degradado. -->
+  <script type="module" src="js/fondo3d.js"></script>
+  <script defer src="js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- Lienzo del fondo 3D (fijo detrás de todo) -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="fondo3d"></canvas>
+    <div class="bg-grain"></div>
+  </div>
+  <div class="scroll-bar" aria-hidden="true"><span></span></div>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="top" data-top>
+    <a class="logo" href="#inicio" aria-label="Órbita, ir al inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="url(#lg)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-24 20 20)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset="1" stop-color="#7cf3ff"/></linearGradient></defs></svg>
+      <span>Órbita</span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <a href="#sabores">Sabores</a>
+      <a href="#formatos">Formatos</a>
+      <a href="#asistente">Asistente</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa btn-sm top-wa" href="https://wa.me/56900000000?text=Hola%20%C3%93rbita%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%8D%A6" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+      <span>Pedir</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-menu-btn>
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== Portada ===== -->
+    <section class="hero" id="inicio">
+      <p class="eyebrow reveal">Helados de autor · Santiago</p>
+      <h1 class="hero-title" data-split>Helados que <em>flotan.</em></h1>
+      <p class="hero-sub reveal">Sabores del sur de Chile, hechos en pequeñas tandas cada mañana. Calafate, maqui, leche asada y cacao con sal de mar.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-glow" href="#asistente">Ayúdame a elegir</a>
+        <a class="btn btn-ghost" href="#sabores">Ver sabores</a>
+      </div>
+      <ul class="hero-stats reveal" aria-label="Datos de Órbita">
+        <li><strong data-count="12">12</strong><span>sabores de temporada</span></li>
+        <li><strong data-count="48">48</strong><span>horas de maduración</span></li>
+        <li><strong data-count="0">0</strong><span>colorantes artificiales</span></li>
+      </ul>
+      <a class="scroll-hint" href="#sabores" aria-label="Bajar a los sabores"><span></span></a>
+    </section>
+
+    <!-- Cinta de sabores en movimiento -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Calafate</span><i>✦</i><span>Maqui</span><i>✦</i><span>Leche asada</span><i>✦</i><span>Cacao 70%</span><i>✦</i><span>Limón y menta</span><i>✦</i><span>Café cardamomo</span><i>✦</i>
+        <span>Calafate</span><i>✦</i><span>Maqui</span><i>✦</i><span>Leche asada</span><i>✦</i><span>Cacao 70%</span><i>✦</i><span>Limón y menta</span><i>✦</i><span>Café cardamomo</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== Sabores ===== -->
+    <section class="section" id="sabores" data-scene="1">
+      <header class="sec-head">
+        <p class="eyebrow reveal">01 · Sabores</p>
+        <h2 class="reveal">Seis sabores en órbita <span class="muted">(esta temporada)</span></h2>
+        <p class="reveal">Toca un sabor para darle la vuelta. Los marcados con 🌱 son veganos y sin lactosa.</p>
+      </header>
+
+      <div class="flavors">
+        <!-- Cada sabor: data-tipo = frutal | cremoso | intenso ; data-vegano = si | no -->
+        <article class="flavor reveal" data-tipo="frutal" data-vegano="no" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-calafate">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e6b8ff"/><stop offset=".6" stop-color="#8a4dd6"/><stop offset="1" stop-color="#4b1f8f"/></radialGradient></defs><path d="M34 74 60 136 86 74Z" fill="#e8b67a"/><path d="M40 80h40M44 92h32M48 104h24" stroke="#c58f4f" stroke-width="3"/><circle cx="60" cy="52" r="36" fill="url(#g1)"/><circle cx="46" cy="40" r="7" fill="#fff" opacity=".35"/><circle cx="74" cy="60" r="4" fill="#3b1470"/><circle cx="58" cy="70" r="3" fill="#3b1470"/></svg>
+              <h3>Calafate &amp; yogurt</h3>
+              <p class="tag">Frutal</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Calafate &amp; yogurt</h3>
+              <p>Berry patagónico con yogurt natural y un toque de limón de Pica. Ácido, suave y muy morado.</p>
+              <p class="tag">Frutal · con lácteos</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flavor reveal" data-tipo="frutal" data-vegano="si" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-maqui">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".6" stop-color="#d1287a"/><stop offset="1" stop-color="#6d0d3f"/></radialGradient></defs><path d="M30 82h60l-8 54H38Z" fill="#f3f0ff" opacity=".9"/><path d="M30 82h60" stroke="#c9c2ff" stroke-width="4"/><circle cx="60" cy="58" r="34" fill="url(#g2)"/><circle cx="47" cy="46" r="7" fill="#fff" opacity=".35"/></svg>
+              <h3>Maqui &amp; frambuesa</h3>
+              <p class="tag">Frutal · 🌱</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Maqui &amp; frambuesa</h3>
+              <p>Sorbete intenso, hecho solo con fruta, agua y azúcar de caña. El favorito de los niños.</p>
+              <p class="tag">Frutal · vegano</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flavor reveal" data-tipo="cremoso" data-vegano="no" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-leche">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1d6"/><stop offset=".6" stop-color="#e9b46b"/><stop offset="1" stop-color="#9a5a1f"/></radialGradient></defs><path d="M34 74 60 136 86 74Z" fill="#e8b67a"/><path d="M40 80h40M44 92h32M48 104h24" stroke="#c58f4f" stroke-width="3"/><circle cx="60" cy="52" r="36" fill="url(#g3)"/><path d="M30 46c10 8 20-6 30 2s22-4 30 4" stroke="#8a4a15" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="46" cy="38" r="7" fill="#fff" opacity=".45"/></svg>
+              <h3>Leche asada</h3>
+              <p class="tag">Cremoso</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Leche asada</h3>
+              <p>El postre de la abuela convertido en helado, con hilos de caramelo tostado.</p>
+              <p class="tag">Cremoso · con lácteos</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flavor reveal" data-tipo="cremoso" data-vegano="si" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-coco">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g4" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9f3ec"/><stop offset="1" stop-color="#7cc7b4"/></radialGradient></defs><path d="M30 82h60l-8 54H38Z" fill="#f3f0ff" opacity=".9"/><path d="M30 82h60" stroke="#c9c2ff" stroke-width="4"/><circle cx="60" cy="58" r="34" fill="url(#g4)"/><path d="M44 50l4 4M66 44l3 5M56 66l5 2M74 62l2 5" stroke="#3a8f7b" stroke-width="3" stroke-linecap="round"/></svg>
+              <h3>Coco, pistacho &amp; lima</h3>
+              <p class="tag">Cremoso · 🌱</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Coco, pistacho &amp; lima</h3>
+              <p>Base de leche de coco, pistachos tostados y ralladura de lima. Cremoso sin una gota de leche.</p>
+              <p class="tag">Cremoso · vegano</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flavor reveal" data-tipo="intenso" data-vegano="no" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-cacao">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g5" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b07a5a"/><stop offset=".6" stop-color="#5a2e1a"/><stop offset="1" stop-color="#241008"/></radialGradient></defs><path d="M34 74 60 136 86 74Z" fill="#3a1c10"/><path d="M40 80h40M44 92h32M48 104h24" stroke="#5c3220" stroke-width="3"/><circle cx="60" cy="52" r="36" fill="url(#g5)"/><circle cx="46" cy="40" r="7" fill="#fff" opacity=".25"/><path d="M52 30l3 2M70 40l2 3M76 54l3 1M48 62l2 2" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></svg>
+              <h3>Cacao 70% &amp; sal de mar</h3>
+              <p class="tag">Intenso</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Cacao 70% &amp; sal de mar</h3>
+              <p>Chocolate amargo con escamas de sal de Cáhuil. Para los que piden "lo más chocolate posible".</p>
+              <p class="tag">Intenso · con lácteos</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="flavor reveal" data-tipo="intenso" data-vegano="si" tabindex="0">
+          <div class="flavor-inner">
+            <div class="flavor-front f-cafe">
+              <svg class="scoop" viewBox="0 0 120 140" aria-hidden="true"><defs><radialGradient id="g6" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e3c4a0"/><stop offset=".6" stop-color="#8c5b33"/><stop offset="1" stop-color="#40240f"/></radialGradient></defs><path d="M30 82h60l-8 54H38Z" fill="#f3f0ff" opacity=".9"/><path d="M30 82h60" stroke="#c9c2ff" stroke-width="4"/><circle cx="60" cy="58" r="34" fill="url(#g6)"/><ellipse cx="68" cy="44" rx="6" ry="4" fill="#2a1508" transform="rotate(-30 68 44)"/><ellipse cx="50" cy="64" rx="6" ry="4" fill="#2a1508" transform="rotate(20 50 64)"/></svg>
+              <h3>Café de grano &amp; cardamomo</h3>
+              <p class="tag">Intenso · 🌱</p>
+            </div>
+            <div class="flavor-back">
+              <h3>Café de grano &amp; cardamomo</h3>
+              <p>Café de especialidad infusionado en frío con leche de avena. Despierta a cualquiera.</p>
+              <p class="tag">Intenso · vegano</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Cómo lo hacemos ===== -->
+    <section class="section process" data-scene="2">
+      <header class="sec-head">
+        <p class="eyebrow reveal">02 · Proceso</p>
+        <h2 class="reveal">Del huerto a tu cuchara en tres pasos</h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal"><span class="step-n">01</span><h3>Fruta de temporada</h3><p>Compramos directo a productores del sur y de la zona central. Si no es temporada, no está en la vitrina.</p></li>
+        <li class="step reveal"><span class="step-n">02</span><h3>48 horas de reposo</h3><p>Cada base madura dos días en frío antes de batirse. Por eso queda tan cremosa sin aditivos.</p></li>
+        <li class="step reveal"><span class="step-n">03</span><h3>Tandas pequeñas</h3><p>Batimos cada mañana en cantidades chicas, para que llegue a ti recién hecho.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== Formatos y precios ===== -->
+    <section class="section" id="formatos" data-scene="3">
+      <header class="sec-head">
+        <p class="eyebrow reveal">03 · Formatos</p>
+        <h2 class="reveal">Elige tu tamaño</h2>
+        <p class="reveal">Precios de ejemplo para esta demo. Delivery en Santiago oriente y centro.</p>
+      </header>
+      <!-- El asistente lee estos formatos: data-min / data-max = personas, data-precio = valor en pesos -->
+      <div class="formats">
+        <article class="format reveal" data-nombre="Vaso o cono" data-min="1" data-max="1" data-precio="3200" data-sabores="2">
+          <p class="format-size">1 persona</p>
+          <h3>Vaso o cono</h3>
+          <p>Dos sabores a elección. Para darte un gusto.</p>
+          <p class="price">$3.200</p>
+        </article>
+        <article class="format reveal" data-nombre="Pote ½ litro" data-min="2" data-max="3" data-precio="6990" data-sabores="2">
+          <p class="format-size">2 a 3 personas</p>
+          <h3>Pote ½ litro</h3>
+          <p>Dos sabores. Perfecto para una película en pareja.</p>
+          <p class="price">$6.990</p>
+        </article>
+        <article class="format format-star reveal" data-nombre="Pote 1 litro" data-min="4" data-max="6" data-precio="11990" data-sabores="3">
+          <p class="badge">Más pedido</p>
+          <p class="format-size">4 a 6 personas</p>
+          <h3>Pote 1 litro</h3>
+          <p>Tres sabores. El clásico del domingo en familia.</p>
+          <p class="price">$11.990</p>
+        </article>
+        <article class="format reveal" data-nombre="Caja de 12 paletas" data-min="7" data-max="12" data-precio="18990" data-sabores="4">
+          <p class="format-size">7 a 12 personas</p>
+          <h3>Caja de 12 paletas</h3>
+          <p>Hasta cuatro sabores. Ideal para cumpleaños y oficinas.</p>
+          <p class="price">$18.990</p>
+        </article>
+        <article class="format reveal" data-nombre="Carrito Órbita (eventos)" data-min="13" data-max="80" data-precio="149990" data-sabores="4" data-desde="si">
+          <p class="format-size">Hasta 80 personas</p>
+          <h3>Carrito Órbita</h3>
+          <p>Carrito con heladero por 2 horas, cuatro sabores y toppings.</p>
+          <p class="price">desde $149.990</p>
+        </article>
+        <article class="format reveal" data-nombre="Carrito Órbita XL (eventos)" data-min="81" data-max="200" data-precio="259990" data-sabores="6" data-desde="si">
+          <p class="format-size">81 a 200 personas</p>
+          <h3>Carrito Órbita XL</h3>
+          <p>Dos heladeros, seis sabores, toppings y conos decorados.</p>
+          <p class="price">desde $259.990</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Asistente ===== -->
+    <section class="section" id="asistente" data-scene="4">
+      <div class="bot-wrap">
+        <header class="sec-head bot-head">
+          <p class="eyebrow reveal">04 · Asistente</p>
+          <h2 class="reveal">¿No sabes qué pedir? <span class="grad">Te ayudo.</span></h2>
+          <p class="reveal">Responde cuatro preguntas rápidas y te recomiendo formato y sabores. Al final te dejo el pedido listo para enviar por WhatsApp.</p>
+        </header>
+        <div class="chat reveal" data-chat>
+          <div class="chat-top">
+            <span class="chat-avatar" aria-hidden="true"></span>
+            <div><strong>Luna, de Órbita</strong><small>responde al instante</small></div>
+            <button class="chat-reset" type="button" data-reset aria-label="Empezar de nuevo">↺</button>
+          </div>
+          <div class="chat-log" aria-live="polite"></div>
+          <div class="chat-opts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Eventos ===== -->
+    <section class="section events" id="eventos" data-scene="5">
+      <div class="events-card reveal">
+        <p class="eyebrow">05 · Eventos</p>
+        <h2>Llevamos el carrito a tu matrimonio, cumpleaños o empresa</h2>
+        <ul class="checks">
+          <li>Heladero con uniforme y carrito iluminado</li>
+          <li>Sabores a elección, incluidas opciones veganas</li>
+          <li>Conos, vasos y toppings incluidos</li>
+          <li>Reserva con 10 días de anticipación</li>
+        </ul>
+        <a class="btn btn-glow" href="https://wa.me/56900000000?text=Hola%20%C3%93rbita%2C%20quiero%20cotizar%20el%20carrito%20para%20un%20evento" target="_blank" rel="noopener">Cotizar mi evento</a>
+      </div>
+    </section>
+
+    <!-- ===== Contacto ===== -->
+    <section class="section contact" id="contacto" data-scene="6">
+      <header class="sec-head">
+        <p class="eyebrow reveal">06 · Contacto</p>
+        <h2 class="big reveal">Escríbenos,<br><span class="grad">te respondemos rápido.</span></h2>
+      </header>
+      <div class="contact-grid">
+        <a class="c-card c-wa reveal" href="https://wa.me/56900000000?text=Hola%20%C3%93rbita%20%F0%9F%8D%A6" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+          <span><strong>WhatsApp</strong><small>+56 9 0000 0000</small></span>
+        </a>
+        <a class="c-card reveal" href="mailto:hola@orbita-helados.cl?subject=Consulta%20desde%20la%20web">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span>
+          <span><strong>Correo</strong><small>hola@orbita-helados.cl</small></span>
+        </a>
+        <a class="c-card reveal" href="https://www.instagram.com/orbita.helados.demo/" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span>
+          <span><strong>Instagram</strong><small>@orbita.helados.demo</small></span>
+        </a>
+        <a class="c-card reveal" href="https://www.tiktok.com/@orbita.helados.demo" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 3c.3 2.2 1.7 3.8 4 4v3.1a7.4 7.4 0 0 1-4-1.3v6.3A6 6 0 1 1 10.5 9v3.2a2.9 2.9 0 1 0 2.8 2.9V3h3.2Z"/></svg></span>
+          <span><strong>TikTok</strong><small>@orbita.helados.demo</small></span>
+        </a>
+        <a class="c-card reveal" href="https://www.facebook.com/orbita.helados.demo" target="_blank" rel="noopener">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></span>
+          <span><strong>Facebook</strong><small>Órbita Helados</small></span>
+        </a>
+        <div class="c-card c-info reveal">
+          <span class="c-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span><strong>Horario de pedidos</strong><small>Martes a domingo, 12:00 a 21:00</small></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-logo">Órbita</p>
+    <p>Helados de autor · Santiago, Chile</p>
+    <p class="foot-demo">Marca ficticia creada como sitio de demostración. Teléfono, correo y redes son de ejemplo.<br>Diseño y desarrollo: <a href="https://www.instagram.com/da.paginasweb/" target="_blank" rel="noopener">@da.paginasweb</a></p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/56900000000?text=Hola%20%C3%93rbita%20%F0%9F%8D%A6" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+  </a>
+</body>
+</html>
