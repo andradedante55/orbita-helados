@@ -1,7 +1,7 @@
 /* =========================================================
    Órbita · Interacciones del sitio
    - Menú en celular, barra que se esconde al bajar, barra de progreso
-   - Animaciones al hacer scroll (aparecer, título palabra por palabra, contadores)
+   - Tarjetas que aparecen al bajar (rápido, sin escalonado)
    - Tarjetas de sabores que giran
    - Asistente "Luna": recomienda formato y sabores y arma el pedido para WhatsApp
    ========================================================= */
@@ -54,65 +54,16 @@
     $$("section[id]").forEach(function (s) { obs.observe(s); });
   }
 
-  /* ---------- Título de portada: palabras que suben una a una ---------- */
-  function initSplit() {
-    $$("[data-split]").forEach(function (h) {
-      var i = 0;
-      function partir(nodo) {
-        Array.prototype.slice.call(nodo.childNodes).forEach(function (n) {
-          if (n.nodeType === 3) {
-            var frag = document.createDocumentFragment();
-            n.textContent.split(/(\s+)/).forEach(function (parte) {
-              if (!parte) return;
-              if (/^\s+$/.test(parte)) { frag.appendChild(document.createTextNode(" ")); return; }
-              var w = document.createElement("span"), s = document.createElement("span");
-              w.className = "w"; s.textContent = parte;
-              s.style.setProperty("--d", (0.15 + i++ * 0.09) + "s");
-              w.appendChild(s); frag.appendChild(w);
-            });
-            nodo.replaceChild(frag, n);
-          } else if (n.nodeType === 1) { partir(n); }
-        });
-      }
-      partir(h);
-      requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("is-split"); }); });
-    });
-  }
-
   /* ---------- Aparecer al bajar (con pequeño desfase entre hermanos) ---------- */
   function initReveal() {
     var items = $$(".reveal");
     if (!("IntersectionObserver" in window) || pocoMovimiento) { items.forEach(function (el) { el.classList.add("is-in"); }); return; }
-    // Desfase escalonado dentro de cada grupo
-    var grupos = new Map();
-    items.forEach(function (el) {
-      var padre = el.parentElement, n = grupos.get(padre) || 0;
-      el.style.setProperty("--d", Math.min(n * 0.08, 0.5) + "s");
-      grupos.set(padre, n + 1);
-    });
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); obs.unobserve(en.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px 10% 0px", threshold: 0 });
     items.forEach(function (el) { obs.observe(el); });
-  }
-
-  /* ---------- Contadores de la portada ---------- */
-  function initContadores() {
-    $$("[data-count]").forEach(function (el) {
-      var fin = Number(el.getAttribute("data-count"));
-      if (pocoMovimiento || fin === 0) return;
-      var inicio = null;
-      el.textContent = "0";
-      function paso(t) {
-        if (!inicio) inicio = t;
-        var k = Math.min((t - inicio) / 1600, 1), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(fin * e);
-        if (k < 1) requestAnimationFrame(paso);
-      }
-      setTimeout(function () { requestAnimationFrame(paso); }, 700);
-    });
   }
 
   /* ---------- Tarjetas de sabores que giran ---------- */
@@ -161,26 +112,13 @@
       return m;
     }
 
-    // El bot "escribe" un momento antes de responder
+    // El asistente responde de inmediato: no simula que "está escribiendo"
     function botDice(textos, luego) {
-      var miTurno = ++turno, lista = [].concat(textos), i = 0;
-      function siguiente() {
-        if (miTurno !== turno) return;
-        if (i >= lista.length) { if (luego) luego(); return; }
-        var t = document.createElement("div");
-        t.className = "msg msg-bot msg-typing";
-        t.setAttribute("aria-label", "Luna está escribiendo");
-        t.innerHTML = "<i></i><i></i><i></i>";
-        log.appendChild(t); scrollAbajo();
-        var item = lista[i++];
-        setTimeout(function () {
-          if (miTurno !== turno) return;
-          t.remove();
-          if (typeof item === "string") agregar(item, "bot"); else { log.appendChild(item); scrollAbajo(); }
-          siguiente();
-        }, pocoMovimiento ? 150 : 650);
-      }
-      siguiente();
+      turno++;
+      [].concat(textos).forEach(function (item) {
+        if (typeof item === "string") agregar(item, "bot"); else { log.appendChild(item); scrollAbajo(); }
+      });
+      if (luego) luego();
     }
 
     function preguntar(textos, opciones) {
@@ -192,7 +130,6 @@
           if (o.href) { b.href = o.href; b.target = "_blank"; b.rel = "noopener"; } else { b.type = "button"; }
           b.className = "opt" + (o.principal ? " opt-main" : "");
           b.textContent = o.texto;
-          b.style.setProperty("--d", (k * 0.06) + "s");
           b.addEventListener("click", function () {
             if (o.href) { o.accion(); return; } // dejar que el enlace abra WhatsApp
             if (!o.sinEco) agregar(o.texto, "user");
@@ -235,7 +172,7 @@
         { texto: "🍓 Frutal y fresco", accion: function () { estado.gusto = "frutal"; pregVegano(); } },
         { texto: "🍮 Cremoso y clásico", accion: function () { estado.gusto = "cremoso"; pregVegano(); } },
         { texto: "🍫 Intenso (cacao o café)", accion: function () { estado.gusto = "intenso"; pregVegano(); } },
-        { texto: "✨ Sorpréndeme", accion: function () { estado.gusto = "todo"; pregVegano(); } }
+        { texto: "Sorpréndeme", accion: function () { estado.gusto = "todo"; pregVegano(); } }
       ]);
     }
     function pregVegano() {
@@ -328,9 +265,7 @@
   document.documentElement.classList.add("js");
   initMenu();
   initScroll();
-  initSplit();
   initReveal();
-  initContadores();
   initSabores();
   initBot();
 })();
